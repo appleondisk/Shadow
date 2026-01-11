@@ -1,0 +1,5 @@
+Host: redis-17321.c44.us-east-1-2.ec2.cloud.redislabs.com
+
+Port: 17321
+
+Password: uyGMBTX87hLimEYwJc8qho5OMnIofZGO

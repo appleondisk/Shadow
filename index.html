@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Explique isso pra mim</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .box {
+            width: 600px;
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            background: #222;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 10px;
+            resize: none;
+        }
+
+        button {
+            margin-top: 10px;
+            width: 100%;
+            padding: 10px;
+            background: #4CAF50;
+            border: none;
+            color: #000;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #43a047;
+        }
+
+        .resposta {
+            margin-top: 15px;
+            white-space: pre-wrap;
+            background: #222;
+            padding: 10px;
+            border-radius: 5px;
+            min-height: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Explique isso pra mim</h2>
+
+    <textarea id="texto" placeholder="Cole o texto aqui..."></textarea>
+
+    <button onclick="explicar()">Explicar</button>
+
+    <div class="resposta" id="resposta"></div>
+</div>
+
+<script>
+async function explicar() {
+    const texto = document.getElementById("texto").value;
+    const respostaDiv = document.getElementById("resposta");
+
+    if (!texto.trim()) {
+        respostaDiv.innerText = "Digite algum texto primeiro.";
+        return;
+    }
+
+    respostaDiv.innerText = "Pensando...";
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/explicar", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ texto: texto })
+        });
+
+        const data = await response.json();
+        respostaDiv.innerText = data.explicacao;
+
+    } catch (err) {
+        respostaDiv.innerText = "Erro ao conectar com o servidor.";
+    }
+}
+</script>
+
+</body>
+</html>
